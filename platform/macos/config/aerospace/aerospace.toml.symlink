@@ -80,11 +80,15 @@ gaps.outer.bottom =     8
 gaps.outer.top =        8
 gaps.outer.right =      8
 
-# Workspace 1 follows the external display at home or either office.
+# Pin workspaces to monitors by display name (first matching pattern wins).
 # Match by display name rather than macOS main/secondary designation.
 # Fall back to the laptop display when no external monitor is connected.
 [workspace-to-monitor-force-assignment]
-    1 = ['^(?!.*built-in).*$', 'built-in', 'main']
+    # Work office: 1 on the U2715H, 2 and 7 on the P2715Q.
+    # Each falls back to any external display, then the laptop, when its monitor is absent.
+    1 = ['U2715H', '^(?!.*built-in).*$', 'built-in', 'main']
+    2 = ['P2715Q', '^(?!.*built-in).*$', 'built-in', 'main']
+    7 = ['P2715Q', '^(?!.*built-in).*$', 'built-in', 'main']
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
