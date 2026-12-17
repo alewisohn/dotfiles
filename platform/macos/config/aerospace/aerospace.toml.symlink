@@ -84,11 +84,11 @@ gaps.outer.right =      8
 # Match by display name rather than macOS main/secondary designation.
 # Fall back to the laptop display when no external monitor is connected.
 [workspace-to-monitor-force-assignment]
-    # Work office: 1 on the U2715H, 2 and 7 on the P2715Q.
+    # Work office: 1 on the U2715H, 2 and 7 on the P2715Q. Home: 1, 2 and 7 on the LG ULTRAWIDE.
     # Each falls back to any external display, then the laptop, when its monitor is absent.
-    1 = ['U2715H', '^(?!.*built-in).*$', 'built-in', 'main']
-    2 = ['P2715Q', '^(?!.*built-in).*$', 'built-in', 'main']
-    7 = ['P2715Q', '^(?!.*built-in).*$', 'built-in', 'main']
+    1 = ['U2715H', 'LG ULTRAWIDE', '^(?!.*built-in).*$', 'built-in', 'main']
+    2 = ['P2715Q', 'LG ULTRAWIDE', '^(?!.*built-in).*$', 'built-in', 'main']
+    7 = ['P2715Q', 'LG ULTRAWIDE', '^(?!.*built-in).*$', 'built-in', 'main']
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -241,7 +241,11 @@ run = ['move-node-to-workspace 1']
 
 [[on-window-detected]]
 if.app-id = 'app.zen-browser.zen'
-run = ['move-node-to-workspace 1']
+# Default to workspace 1; if the P2715Q is connected, move on to workspace 7 instead.
+run = [
+    'move-node-to-workspace 1',
+    '''exec-and-forget sh -c '/opt/homebrew/bin/aerospace list-monitors | grep -q P2715Q && /opt/homebrew/bin/aerospace move-node-to-workspace --window-id "$AEROSPACE_WINDOW_ID" 7' '''
+]
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.VSCode'
