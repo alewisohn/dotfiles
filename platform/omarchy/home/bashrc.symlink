@@ -42,10 +42,6 @@ for file in "${dotfiles_shell_files[@]}"; do
 done
 unset file dotfiles_shell_files
 
-c() {
-  cd "$PROJECTS/$1" || return
-}
-
 if command -v rbenv >/dev/null 2>&1; then
   eval "$(rbenv init - bash)"
 fi
