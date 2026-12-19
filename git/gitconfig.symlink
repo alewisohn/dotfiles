@@ -19,6 +19,13 @@
 [core]
         excludesfile = ~/.gitignore
         editor = vim
+# Allow VS Code workspace files in repositories with an alewisohn GitHub remote.
+[includeIf "hasconfig:remote.*.url:git@github.com:alewisohn/*"]
+        path = ~/.gitconfig.alewisohn
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/alewisohn/*"]
+        path = ~/.gitconfig.alewisohn
+[includeIf "hasconfig:remote.*.url:https://github.com/alewisohn/*"]
+        path = ~/.gitconfig.alewisohn
 [apply]
         whitespace = nowarn
 [mergetool]

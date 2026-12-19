@@ -1,0 +1,4 @@
+# Keep the shared patterns from gitignore.symlink here.
+.DS_Store
+*~
+*.swp
