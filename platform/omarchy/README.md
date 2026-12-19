@@ -14,3 +14,8 @@ linked on Omarchy.
 
 Add only intentional overrides here. Avoid linking whole configuration
 directories that Omarchy manages and may update itself.
+
+Edit the files in `config/` when changing these settings. Hyprland loads
+`hypr/app-workspaces.lua` from the linked `hypr/hyprland.lua`. The profile also
+keeps the custom shell layout and widget, terminal preferences, and tmux
+settings here.

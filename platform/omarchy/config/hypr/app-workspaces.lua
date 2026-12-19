@@ -1,0 +1,10 @@
+-- Follow newly opened app windows to their assigned workspaces.
+o.window("(?i)^slack$", { workspace = "1" })
+o.window("^zen$", { workspace = "1" })
+o.window([[^(code|com\.microsoft\.VSCode)$]], { workspace = "2" })
+o.window("^herdr-app$", { workspace = "3" })
+o.window([[^chrome-meet\.google\.com__-Default$]], { workspace = "4" })
+o.window([[^(org\.omarchy\.codex|com\.openai\.codex)$]], { workspace = "5" })
+o.window([[^chrome-chatgpt\.com__-Default$]], { workspace = "5" })
+o.window([[^chrome-messages\.google\.com__web_conversations-Default$]], { workspace = "6" })
+o.window([[^chrome-web\.whatsapp\.com__-Default$]], { workspace = "6" })
